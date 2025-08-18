@@ -25,6 +25,7 @@ export const daySchema = z.object({
 export const weekSchema = z.object({
   id: z.string(),
   number: z.number().min(1),
+  name: z.string().optional(), // Nome customizzabile della settimana
   days: z.array(daySchema), // Changed from exercises to days
   notes: z.string().optional()
 });
@@ -71,7 +72,8 @@ export const coachProfileSchema = z.object({
   // Impostazioni PDF personalizzabili
   pdfLineColor: z.string().optional().default("#000000"), // Colore delle linee nei PDF
   pdfTextColor: z.string().optional().default("#4F46E5"), // Colore dei titoli delle sezioni nei PDF
-  showWatermark: z.boolean().optional().default(true) // Se mostrare la filigrana
+  showWatermark: z.boolean().optional().default(true), // Se mostrare la filigrana
+  useWorkoutNameAsTitle: z.boolean().optional().default(false) // Se usare il nome scheda al posto di "SCHEDA DI ALLENAMENTO"
 });
 
 // Insert schemas

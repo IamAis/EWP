@@ -43,7 +43,8 @@ export default function Settings() {
       exportPath: coachProfile?.exportPath || '',
       pdfLineColor: coachProfile?.pdfLineColor || '#000000',
       pdfTextColor: coachProfile?.pdfTextColor || '#4F46E5',
-      showWatermark: coachProfile?.showWatermark ?? true
+      showWatermark: coachProfile?.showWatermark ?? true,
+      useWorkoutNameAsTitle: coachProfile?.useWorkoutNameAsTitle ?? false
     }
   });
 
@@ -62,7 +63,8 @@ export default function Settings() {
         exportPath: coachProfile.exportPath || '',
         pdfLineColor: coachProfile.pdfLineColor || '#000000',
         pdfTextColor: coachProfile.pdfTextColor || '#4F46E5',
-        showWatermark: coachProfile.showWatermark ?? true
+        showWatermark: coachProfile.showWatermark ?? true,
+        useWorkoutNameAsTitle: coachProfile.useWorkoutNameAsTitle ?? false
       });
     }
   }, [coachProfile, form]);
@@ -458,7 +460,31 @@ export default function Settings() {
                       />
                     </div>
                     
-                    <div className="mt-4">
+                    <div className="mt-4 space-y-4">
+                      <FormField
+                        control={form.control}
+                        name="useWorkoutNameAsTitle"
+                        render={({ field }) => (
+                          <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4 space-y-0">
+                            <div className="space-y-0.5">
+                              <FormLabel className="flex items-center gap-2">
+                                <Type size={14} className="text-purple-500" />
+                                Usa Nome Scheda come Titolo
+                              </FormLabel>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">
+                                Se attivato, usa il nome della scheda al posto di "SCHEDA DI ALLENAMENTO" nei PDF
+                              </p>
+                            </div>
+                            <FormControl>
+                              <Switch
+                                checked={field.value}
+                                onCheckedChange={field.onChange}
+                              />
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                      
                       <FormField
                         control={form.control}
                         name="showWatermark"

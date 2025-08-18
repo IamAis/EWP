@@ -70,21 +70,30 @@ export class PDFGenerator {
   }
 
   private addHeader(workout: Workout, yPosition: number, coachProfile?: CoachProfile | null, lineColor?: string, textColor?: string): number {
-    // Add logo if present
+    // Add logo if present - posizionato sopra il titolo
     if (coachProfile?.logo) {
       try {
-        this.doc.addImage(coachProfile.logo, 'JPEG', this.margin, yPosition, 25, 25);
+        // Logo centrato sopra il titolo
+        const logoSize = 30;
+        const logoX = (this.pageWidth - logoSize) / 2;
+        this.doc.addImage(coachProfile.logo, 'JPEG', logoX, yPosition, logoSize, logoSize);
+        yPosition += logoSize + 10; // Spazio dopo il logo
       } catch (error) {
         console.warn('Could not add logo to PDF:', error);
       }
     }
 
-    // Title
+    // Title - usa il nome della scheda se il flag è attivo
     this.doc.setFont('helvetica', 'bold');
     this.doc.setFontSize(24);
     const titleRgb = this.hexToRgb(textColor || '#4F46E5');
     this.doc.setTextColor(titleRgb.r, titleRgb.g, titleRgb.b);
-    this.doc.text('SCHEDA DI ALLENAMENTO', this.pageWidth / 2, yPosition + 10, { align: 'center' });
+    
+    const title = (coachProfile?.useWorkoutNameAsTitle && workout.name) 
+      ? workout.name.toUpperCase() 
+      : 'SCHEDA DI ALLENAMENTO';
+    
+    this.doc.text(title, this.pageWidth / 2, yPosition + 10, { align: 'center' });
     yPosition += 25;
 
     // Subtitle
@@ -98,7 +107,16 @@ export class PDFGenerator {
       this.doc.setFontSize(12);
       this.doc.setTextColor(100, 100, 100);
       this.doc.text(`Coach: ${coachProfile.name}`, this.pageWidth / 2, yPosition, { align: 'center' });
-      yPosition += 10;
+      yPosition += 8;
+    }
+
+    // Coach biography if present
+    if (coachProfile?.bio) {
+      this.doc.setFontSize(10);
+      this.doc.setTextColor(80, 80, 80);
+      const bioLines = this.doc.splitTextToSize(coachProfile.bio, this.pageWidth - 2 * this.margin);
+      this.doc.text(bioLines, this.pageWidth / 2, yPosition, { align: 'center' });
+      yPosition += bioLines.length * 4 + 5;
     }
 
     // Line separator with custom color
@@ -178,11 +196,12 @@ export class PDFGenerator {
         yPosition = this.margin;
       }
 
-      // Week header
+      // Week header - usa il nome customizzabile se presente
       this.doc.setFont('helvetica', 'bold');
       this.doc.setFontSize(12);
       this.doc.setTextColor(0, 0, 0);
-      this.doc.text(`SETTIMANA ${week.number}`, this.margin, yPosition);
+      const weekName = week.name || `SETTIMANA ${week.number}`;
+      this.doc.text(weekName.toUpperCase(), this.margin, yPosition);
       yPosition += 8;
 
       // Week notes

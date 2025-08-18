@@ -90,6 +90,7 @@ export function WorkoutBuilder({ existingWorkout, onSuccess }: WorkoutBuilderPro
     const newWeek: Week = {
       id: crypto.randomUUID(),
       number: weeks.length + 1,
+      name: `SETTIMANA ${weeks.length + 1}`, // Nome default customizzabile
       days: [
         {
           id: crypto.randomUUID(),

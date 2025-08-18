@@ -109,9 +109,16 @@ export function ExerciseForm({ week, onUpdateWeek, onRemoveWeek }: ExerciseFormP
   return (
     <div className="border border-gray-200 dark:border-gray-600 rounded-xl p-4 bg-white/30 dark:bg-gray-800/30 animate-slide-up">
       <div className="flex items-center justify-between mb-4">
-        <h4 className="font-medium text-gray-900 dark:text-white">
-          Settimana {localWeek.number}
-        </h4>
+        <Input
+          value={localWeek.name || `SETTIMANA ${localWeek.number}`}
+          onChange={(e) => {
+            const updated = { ...localWeek, name: e.target.value };
+            setLocalWeek(updated);
+            onUpdateWeek(updated);
+          }}
+          className="font-medium bg-transparent border-none p-0 text-lg text-gray-900 dark:text-white focus:bg-white/50 dark:focus:bg-gray-800/50 w-auto max-w-xs"
+          placeholder={`SETTIMANA ${localWeek.number}`}
+        />
         <div className="flex space-x-2">
           <Button 
             size="sm" 
