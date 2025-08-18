@@ -92,8 +92,8 @@ export default function Settings() {
         });
       }
       
-      // Ricarica i dati senza refreshare la pagina
-      // Il database locale manterrà le modifiche persistenti
+      // Ricarica la pagina automaticamente dopo il salvataggio
+      window.location.reload();
     } catch (error) {
       console.error('Errore nel salvataggio:', error);
       toast({

@@ -177,6 +177,15 @@ All data validation uses Zod schemas defined in `shared/schema.ts` with automati
 - Improved PDF header layout with centered logo positioning
 - Week names in workout builder now fully customizable by users
 
+**Mobile Optimization & UI Improvements** (August 18, 2025)
+- Added auto-refresh functionality after profile save for immediate visual feedback
+- Implemented mobile-responsive workout detail view with stacked layout
+- Created separate mobile card view for exercises (replaces overlapping table)
+- Enhanced mobile header with centered layout and full-width buttons
+- Removed "Installa l'App" section as requested by user
+- Optimized exercise display with grid layout for Serie/Reps/Carico/Recupero on mobile
+- Added proper spacing and typography for mobile viewing experience
+
 ## User Preferences
 
 - Language: Italian (UI text in Italian)

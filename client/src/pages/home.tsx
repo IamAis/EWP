@@ -240,28 +240,7 @@ export default function Home() {
             </CardContent>
           </Card>
 
-          {/* PWA Install */}
-          <Card className="glass-effect rounded-2xl animate-fade-in">
-            <CardContent className="p-6">
-              <div className="text-center">
-                <div className="w-16 h-16 bg-gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-                  <Smartphone className="text-white" size={32} />
-                </div>
-                <h3 className="font-semibold text-gray-900 dark:text-white mb-2">
-                  Installa l'App
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  Accedi offline e da qualsiasi dispositivo
-                </p>
-                <Button 
-                  onClick={handleInstallApp}
-                  className="w-full bg-gradient-primary hover:opacity-90 transition-opacity text-sm"
-                >
-                  Installa Ora
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+
         </div>
       </div>
 
